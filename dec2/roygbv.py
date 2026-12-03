@@ -24,7 +24,7 @@ for i in realWay:
     dictonary[i]+=1
 print(dictonary)
 
-# print(distance)
+print(distance)
         
 totalDistance = 0
 adding = 5
