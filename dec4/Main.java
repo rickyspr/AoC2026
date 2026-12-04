@@ -14,6 +14,20 @@ public class Main{
         }
         return barcodes;
     }
+    static ArrayList<String> myMethod2() {
+        ArrayList<String> barcodes = new ArrayList<String>(); // Create an ArrayList object
+        String barcode = "";
+        Scanner myObj = new Scanner(System.in);  // Create a Scanner object
+        System.out.println("Enter data");
+
+        String nextBarCode = myObj.nextLine();
+        while(nextBarCode != ""){
+            barcode = barcode + nextBarCode;
+            nextBarCode = myObj.nextLine();
+        }
+        barcodes.add(barcode);  // Read user input
+        return barcodes;
+    }
 
     static int first_char_index(String barcode){
         for (char ch : barcode.toCharArray()) {        
@@ -25,7 +39,7 @@ public class Main{
     }
 
     public static void main(String[] args){
-        ArrayList<String> barcodes = myMethod();
+        ArrayList<String> barcodes = myMethod2();
         System.out.println(barcodes);  // Output user input
         int count = 0;
         for (int barcode_index = 0; barcode_index < barcodes.size(); barcode_index++) {
@@ -37,6 +51,11 @@ public class Main{
             }
 
             for (int stampLength = 1; stampLength < barcodes.get(barcode_index).length() - first; stampLength++) {
+                System.out.println();
+                System.out.println(stampLength);
+                System.out.println("/");
+                System.out.println(barcodes.get(barcode_index).length());
+                System.out.println();
                 boolean stampLengthOk = true;
                 String stamp = barcodes.get(barcode_index).substring(first, first+stampLength);
                 for (int i = first; i < barcodes.get(barcode_index).length(); i+= stampLength) {
@@ -74,38 +93,5 @@ public class Main{
             count += smallest_stamp;
         }
         System.out.println(count);
-
-
-
-        // char check_char = 'r';
-        // int first_index = barcodes.get(barcode_index).indexOf(check_char);
-        // for (int diff = 1; diff < barcodes.get(barcode_index).length()-first_index; diff++) {
-        //     boolean diff_ok = true;
-        //     for (int check_index = first_index; check_index < barcodes.get(barcode_index).length(); check_index += diff) {
-        //         if(barcodes.get(barcode_index).charAt(check_index) != check_char){
-        //             diff_ok = false;
-        //         }
-        //     }
-        //     if(diff_ok){
-        //         System.out.println();
-        //         System.out.println(diff);
-        //         System.out.println("diff ok");
-        //     }
-
-        // }
-        // int second_index = barcodes.get(barcode_index).indexOf(check_char, first_index + 1);
-        // int diff = (second_index - first_index);
-        // boolean diff_ok = true;
-        // for (int i = first_index; i <= barcodes.get(barcode_index).length(); i+= diff) {
-        //     System.out.println(barcodes.get(barcode_index).charAt(i));
-        //     System.out.println(i);
-        //     if(barcodes.get(barcode_index).charAt(i) != check_char){
-        //         diff_ok = false;
-        //     }
-        // }
-        // if(diff_ok){
-        //     System.out.println("diff ok");
-        // }
-
     }
 }
